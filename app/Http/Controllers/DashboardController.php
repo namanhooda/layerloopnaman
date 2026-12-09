@@ -119,7 +119,8 @@ class DashboardController extends Controller
             'latestOrders',
             'cartProducts',
             'analyticsReport',
-            'AdvanceReceived'
+            'AdvanceReceived',
+            'AdvanceReceivedthismonth'
         ));
     }
 

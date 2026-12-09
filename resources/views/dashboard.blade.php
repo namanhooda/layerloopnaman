@@ -195,7 +195,7 @@
                         <div class="card-body">
                           <div id="expensesChart"></div>
                           <div class="mt-3 text-center">
-                            <small class="text-body-secondary mt-3">$21k Expenses more than last month</small>
+                            <small class="text-body-secondary mt-3">{{ $AdvanceReceivedthismonth}} Advance this month</small>
                           </div>
                         </div>
                       </div>
