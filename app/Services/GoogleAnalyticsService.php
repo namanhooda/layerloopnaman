@@ -49,9 +49,15 @@ class GoogleAnalyticsService
     $propertyId = '502257525';
 
     // Default: Current month
-    $selectedMonth = $month
-        ? Carbon::createFromFormat('Y-m', $month)
-        : Carbon::now();
+    $selectedMonth = Carbon::now();
+
+if (!empty($month)) {
+    try {
+        $selectedMonth = Carbon::createFromFormat('!Y-m', trim($month));
+    } catch (\Exception $e) {
+        $selectedMonth = Carbon::now();
+    }
+}
 
     $startDate = $selectedMonth->copy()->startOfMonth()->format('Y-m-d');
     $endDate = $selectedMonth->copy()->endOfMonth()->format('Y-m-d');
