@@ -128,7 +128,14 @@ public function products(Request $request)
                 "src" => $image
             ],
 
-            "options" => []
+            "options" => $product->prototype == "clothing"
+            ? [
+                [
+                    "name" => "Size",
+                    "values" => ["S", "M", "L", "XL"]
+                ]
+            ]
+            : []
         ];
 
         /*
