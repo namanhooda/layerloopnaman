@@ -29,7 +29,9 @@ public function products(Request $request)
     $total = $query->count();
 
     $products = $query
+    ->where('prototype', 'clothing')
     ->latest('created_at')
+    ->take(50)
     ->get();
 
     $response = [];
