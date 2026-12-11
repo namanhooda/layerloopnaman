@@ -16,7 +16,7 @@ public function products(Request $request)
 {
     set_time_limit(0);
     $page = max((int) $request->get('page', 1), 1);
-    $limit = max((int) $request->get('limit', 100), 1);
+    $limit = max((int) $request->get('limit', 2000), 1);
     $collectionId = $request->get('collection_id');
 
     $query = Product::where('status', 'Published');
