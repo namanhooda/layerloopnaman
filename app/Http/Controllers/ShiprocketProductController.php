@@ -30,7 +30,6 @@ public function products(Request $request)
 
     $products = $query
     ->latest('created_at')
-    ->take(50)
     ->get();
 
     $response = [];
