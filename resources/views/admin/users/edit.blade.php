@@ -66,7 +66,7 @@
 
                 @can("users edit")
                 <div class="card-body">
-                    <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -111,6 +111,22 @@
                             <div class="mb-4 col-12 col-sm-6">
                                 <label class="form-label">Confirm New Password</label>
                                 <input type="password" class="form-control" name="password_confirmation">
+                            </div>
+
+                            <!-- User Role -->
+                            <div class="mb-4 col-12 col-sm-6">
+                                <label class="form-label">User Role</label>
+
+                                <select class="form-select" name="role_id" required>
+                                    <option value="">Select Role</option>
+
+                                    @foreach($roles as $role)
+                                        <option value="{{ $role->id }}"
+                                            {{ old('role_id', $user->roles->first()?->id) == $role->id ? 'selected' : '' }}>
+                                            {{ ucfirst($role->name) }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
 
                             <!-- Status -->

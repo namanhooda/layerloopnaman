@@ -104,50 +104,74 @@ class UserController extends Controller
         }
     }
 
-    public function edit(User $User)
+    public function edit(User $user)
     {
-        $user = $User;
-        return view('admin.users.edit', compact('user'));
+        $roles = Role::all();
+
+        $user->load('roles');
+
+        return view('admin.users.edit', compact('user', 'roles'));
     }
+
     public function update(Request $request, User $user)
     {
         try {
-            $request->validate([
+            $validated = $request->validate([
                 'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
+                'email' => [
+                    'required',
+                    'email',
+                    Rule::unique('users', 'email')->ignore($user->id)
+                ],
                 'mobile' => ['nullable', 'string', 'max:15'],
+                'role_id' => ['required', 'exists:roles,id'],
                 'password' => ['nullable', 'confirmed', 'min:6'],
                 'image' => ['nullable', 'image', 'max:2048'],
                 'status' => ['required', 'boolean'],
             ]);
 
-            $user->name   = $request->name;
-            $user->email  = $request->email;
-            $user->phone  = $request->mobile;
-            $user->status = $request->status;
+            // Update basic details
+            $user->name = $validated['name'];
+            $user->email = $validated['email'];
+            $user->phone = $validated['mobile'] ?? null;
+            $user->status = $validated['status'];
 
+            // Update password if provided
             if ($request->filled('password')) {
                 $user->password = Hash::make($request->password);
             }
 
+            // Update profile image
             if ($request->hasFile('image')) {
-                // Delete old image if exists
+
                 if ($user->profile && Storage::disk('public')->exists($user->profile)) {
                     Storage::disk('public')->delete($user->profile);
                 }
 
-                // Upload new image to profile-photos (public disk)
                 $user->profile = $request->file('image')->store('profile-photos', 'public');
             }
 
             $user->save();
 
-            return redirect()->route('admin.users.index')->with('success', 'User updated successfully.');
+            // Update user role (replace existing role)
+            $role = Role::findOrFail($validated['role_id']);
+            $user->syncRoles([$role]);
+
+            return redirect()
+                ->route('admin.users.index')
+                ->with('success', 'User and role updated successfully.');
+
         } catch (\Exception $e) {
 
-            return redirect()->back()->with('error', 'Failed to update user. Please try again.' .$e->getMessage());
+            \Log::error('User update failed: ' . $e->getMessage());
+
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Failed to update user. Please try again. ' . $e->getMessage());
         }
     }
+
     public function destroy($id)
     {
         try {

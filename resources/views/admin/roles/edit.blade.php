@@ -19,7 +19,7 @@
 
                     $rolePermissions = $role->permissions->pluck('id')->toArray();
                     @endphp
-                    <form action="{{ route('roles.update', $role->id) }}" method="POST" class="row g-3">
+                    <form action="{{ route('admin.roles.update', $role->id) }}" method="POST" class="row g-3">
                         @csrf
                         @method('PUT')
 
@@ -80,7 +80,7 @@
 
                         <div class="col-12 text-center">
                             <button type="submit" class="btn btn-primary me-sm-4 me-1">Update Role</button>
-                            <a href="{{ route('roles.index') }}" class="btn btn-label-secondary">Cancel</a>
+                            <a href="{{ route('admin.roles.index') }}" class="btn btn-label-secondary">Cancel</a>
                         </div>
                     </form>
                 </div>

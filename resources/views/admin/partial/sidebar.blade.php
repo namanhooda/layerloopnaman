@@ -97,12 +97,20 @@
         <!-- Roles & Permissions -->
         @can('role read')
         <li
-            class="menu-item {{ request()->routeIs('roles.*') || request()->routeIs('permissions.*') ? 'active open' : '' }}">
+            class="menu-item {{ request()->routeIs('admin.roles.*') || request()->routeIs('admin.permissions.*' || request()->routeIs('admin.users.*')) ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon icon-base ti tabler-shield-lock"></i>
-                <div data-i18n="Roles & Permissions">Roles & Permissions</div>
+                <div data-i18n="Roles & Permissions">User & Roles</div>
             </a>
             <ul class="menu-sub">
+                @can('role read')
+                <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+                    <a href="{{ route('admin.users.index') }}" class="menu-link">
+                        <div data-i18n="Users">Users</div>
+                    </a>
+                </li>
+                @endcan
+               
                 @can('role read')
                 <li class="menu-item {{ request()->routeIs('roles.index') ? 'active' : '' }}">
                     <a href="{{ route('admin.roles.index') }}" class="menu-link">
@@ -176,6 +184,13 @@
                     </a>
                 </li>
                 @endcan
+                @can('blog read')
+                <li class="menu-item {{ request()->routeIs('update.products.shiprocket') ? 'active' : '' }}">
+                    <a href="{{ route('update.products.shiprocket') }}" class="menu-link">
+                        <div data-i18n="Update shiprocket Products">Update shiprocket Products</div>
+                    </a>
+                </li>
+                @endcan
             </ul>
         </li>
         @endcan
@@ -188,14 +203,6 @@
             <a href="{{ route('admin.pages.index') }}" class="menu-link">
                 <i class="menu-icon icon-base ti tabler-file-description"></i>
                 <div data-i18n="Seo Pages">Seo Pages</div>
-            </a>
-        </li>
-        @endcan
-        @can('users read')
-        <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
-            <a href="{{ route('admin.users.index') }}" class="menu-link">
-                <i class="menu-icon icon-base ti tabler-user"></i>
-                <div data-i18n="Users">Users</div>
             </a>
         </li>
         @endcan

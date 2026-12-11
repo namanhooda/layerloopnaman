@@ -188,6 +188,11 @@ public function products(Request $request)
         ];
     }
 
+            return redirect()
+                ->route('dashboard')
+                ->with('success', 'Products updated successfully.');
+
+
     return response()->json([
         "data" => [
             "total" => $total,
