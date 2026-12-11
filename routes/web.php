@@ -28,7 +28,7 @@ use App\Http\Controllers\Admin\PartyController;
 
 
 ////////////////////////////  Shiprocket Product Sync  ////////////////////////////
-Route::get('/update-products-shiprocket', [ShiprocketProductController::class,'products']);
+Route::get('/update-products-shiprocket', [ShiprocketProductController::class,'products'])->name('update.products.shiprocket');
 Route::get('shp-checkout', [ShiprocketController::class, 'checkout'])->name('checkout');
 Route::post('/shiprocket/token', [ShiprocketController::class, 'generateToken'])->name('shiprocket.token');
 Route::post('/shiprocket/cart-token', [CheckoutController::class, 'generateCartToken'])
