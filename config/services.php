@@ -39,6 +39,7 @@ return [
     'version' => env('WHATSAPP_API_VERSION', 'v25.0'),
     'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
     'token' => env('WHATSAPP_ACCESS_TOKEN'),
+    'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
 ],
 
     'postmark' => [

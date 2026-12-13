@@ -21,31 +21,33 @@ use App\Http\Controllers\ShiprocketCheckoutWebhookController;
 
 
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
 
+// Meta webhook verification
 Route::get('/whatsapp/webhook', function (Request $request) {
 
-    $verifyToken = env('WHATSAPP_VERIFY_TOKEN');
+    $verifyToken = config('services.whatsapp.verify_token');
 
-    if (
-        $request->hub_mode === 'subscribe' &&
-        $request->hub_verify_token === $verifyToken
-    ) {
-        return response($request->hub_challenge, 200);
+    $mode = $request->query('hub_mode');
+    $token = $request->query('hub_verify_token');
+    $challenge = $request->query('hub_challenge');
+
+    if ($mode === 'subscribe' && $token === $verifyToken) {
+        return response($challenge, 200)
+            ->header('Content-Type', 'text/plain');
     }
 
     return response('Verification failed', 403);
-
 });
 
+// Receive WhatsApp notifications
 Route::post('/whatsapp/webhook', function (Request $request) {
 
-    \Log::info('WhatsApp Webhook:', $request->all());
+    Log::info('WhatsApp Webhook:', $request->all());
 
-    return response()->json(['success' => true]);
-
+    return response()->json(['success' => true], 200);
 });
+
 
 
 
