@@ -35,6 +35,12 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
+'whatsapp' => [
+    'version' => env('WHATSAPP_API_VERSION', 'v25.0'),
+    'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+    'token' => env('WHATSAPP_ACCESS_TOKEN'),
+],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

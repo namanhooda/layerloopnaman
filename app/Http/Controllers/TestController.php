@@ -15,6 +15,8 @@ use Intervention\Image\Drivers\Gd\Driver;
 use Illuminate\Support\Facades\File;
 use Throwable;
 
+use App\Services\WhatsAppService;
+
 
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -22,7 +24,20 @@ class TestController extends Controller
 {
     /**
      * Display a listing of the resource.
-     */
+     */public function whatsapp(WhatsAppService $whatsapp)
+{
+
+    $result = $whatsapp->sendOrderConfirmation(
+        '918059808185',
+        'naman hooda',
+        '123456',
+        'Dec 13, 2026'
+    );
+
+    return response()->json($result);
+
+}
+
 public function index()
 {
 

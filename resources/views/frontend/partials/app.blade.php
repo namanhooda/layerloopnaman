@@ -309,6 +309,7 @@
 
         document.querySelectorAll(".buyNow").forEach(function (button) {
 
+
             button.addEventListener("click", async function (event) {
 
                 event.preventDefault();

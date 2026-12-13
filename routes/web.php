@@ -55,6 +55,10 @@ Route::post('/verify-otp', [AuthController::class,'verifyOtp']);
 
 ////////////////////////////  Test Routes ////////////////////////////
 Route::get('/home', [TestController::class, 'home']);
+
+Route::get('/whatsapp', [TestController::class, 'whatsapp']);
+Route::get('/whatsapp/webhook', [TestController::class, 'whatsapp']);
+
 Route::get('/testdatanmn', [TestController::class, 'index']);
 Route::get('/download-pdf', [TestController::class, 'downloadPdf']);
 Route::get('/download-pdf-work', [TestController::class, 'downloadPdfwork']);
@@ -110,7 +114,7 @@ Route::get('/sitemap.xml', function (Request $request) {
     return $sitemap->toResponse($request); // <- Only works if Spatie version supports it
 });
 
-Route::get('/whatsapp', [WhatsAppController::class, 'form'])->name('whatsapp.form');
+// Route::get('/whatsapp', [WhatsAppController::class, 'form'])->name('whatsapp.form');
 Route::post('/whatsapp/send', [WhatsAppController::class, 'send'])->name('whatsapp.send');
 Route::get('/products/bulk', [TestController::class, 'form'])->name('bulk_upload');
 Route::post('/products/bulk-upload', [TestController::class, 'bulkUpload'])->name('products.bulk_upload');
