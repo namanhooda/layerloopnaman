@@ -20,6 +20,36 @@ use App\Http\Controllers\ShiprocketCheckoutWebhookController;
 
 
 
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/whatsapp/webhook', function (Request $request) {
+
+    $verifyToken = env('WHATSAPP_VERIFY_TOKEN');
+
+    if (
+        $request->hub_mode === 'subscribe' &&
+        $request->hub_verify_token === $verifyToken
+    ) {
+        return response($request->hub_challenge, 200);
+    }
+
+    return response('Verification failed', 403);
+
+});
+
+Route::post('/whatsapp/webhook', function (Request $request) {
+
+    \Log::info('WhatsApp Webhook:', $request->all());
+
+    return response()->json(['success' => true]);
+
+});
+
+
+
+
 Route::get('/shiprocket/products', [ShiprocketCatalogController::class, 'products']);
 Route::get('/shiprocket/collections', [ShiprocketCatalogController::class, 'collections']);
 
