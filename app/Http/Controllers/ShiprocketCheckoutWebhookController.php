@@ -183,6 +183,10 @@ class ShiprocketCheckoutWebhookController extends Controller
                 Mail::to('shop.layerloop@gmail.com')
                     ->queue(new OrderPlacedNotification($order));
 
+        return redirect()
+            ->route('dashboard')
+            ->with('success', 'Invoice updated successfully.');
+
 
         } catch (\Throwable $e) {
 
