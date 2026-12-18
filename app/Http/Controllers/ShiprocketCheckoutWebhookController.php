@@ -203,6 +203,7 @@ class ShiprocketCheckoutWebhookController extends Controller
                 'trace' => $e->getTraceAsString(),
 
             ]);
+            dd($e->getMessage(), $e->getTraceAsString());
 
             return response()->json([
                 'status' => false,
