@@ -26,6 +26,14 @@ use App\Http\Controllers\Admin\AdvanceReceivedController;
 use App\Http\Controllers\Admin\AdvanceSettlementController;
 use App\Http\Controllers\Admin\PartyController;
 
+use App\Http\Controllers\GoogleReviewAuthController;
+
+Route::get('/google/reviews/connect', [GoogleReviewAuthController::class, 'redirect'])
+    ->name('google.reviews.connect');
+
+Route::get('/google/reviews/callback', [GoogleReviewAuthController::class, 'callback'])
+    ->name('google.reviews.callback');
+
 
 ////////////////////////////  Shiprocket Product Sync  ////////////////////////////
 Route::get('/update-products-shiprocket', [ShiprocketProductController::class,'products'])->name('update.products.shiprocket');

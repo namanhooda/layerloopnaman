@@ -9,60 +9,19 @@ use Yajra\DataTables\Facades\DataTables;
 
 class ExpenseController extends Controller
 {
-    public function index(Request $request)
-    {
-        if ($request->ajax()) {
+public function index(Request $request)
+{
+    if ($request->ajax()) {
 
-            $expenses = Expense::latest();
+        $expenses = Expense::query();
 
-            return DataTables::of($expenses)
-
-                ->addIndexColumn()
-
-                ->editColumn('expense_date', function ($expense) {
-                    return $expense->expense_date->format('d M, Y');
-                })
-
-                ->editColumn('amount', function ($expense) {
-                    return '₹' . number_format($expense->amount, 2);
-                })
-
-                ->addColumn('actions', function ($expense) {
-
-                    $editUrl = route('admin.expenses.edit', $expense->id);
-                    $deleteUrl = route('admin.expenses.destroy', $expense->id);
-
-                    return '
-                    <div class="d-flex align-items-center">
-
-                        <a class="btn btn-icon me-1"
-                           href="' . $editUrl . '">
-                            <i class="ti tabler-edit icon-22px"></i>
-                        </a>
-
-                        <form action="' . $deleteUrl . '"
-                              method="POST"
-                              style="display:inline;"
-                              onsubmit="return confirm(\'Are you sure you want to delete this expense?\')">
-
-                            ' . csrf_field() . method_field('DELETE') . '
-
-                            <button type="submit"
-                                    class="btn btn-icon btn-sm btn-danger">
-                                <i class="ti ti-trash icon-22px"></i>
-                            </button>
-
-                        </form>
-
-                    </div>';
-                })
-
-                ->rawColumns(['actions'])
-                ->make(true);
-        }
-
-        return view('admin.expenses.index');
+        return DataTables::of($expenses)
+            ->addIndexColumn()
+            ->make(true);
     }
+
+    return view('admin.expenses.index');
+}
 
     public function create()
     {

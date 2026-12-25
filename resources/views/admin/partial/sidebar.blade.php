@@ -10,12 +10,16 @@
 
     <ul class="menu-inner py-1">
         <!-- Dashboards -->
-        <li class="menu-item {{ request()->is('admin/dashboard') ? 'active open' : '' }}">
+        <li class="menu-item {{ request()->is('dashboard') ? 'active open' : '' }}">
             <a href="{{route('dashboard')}}" class="menu-link">
                 <i class="menu-icon icon-base ti tabler-smart-home"></i>
-                <div data-i18n="Dashboards">Dashboards</div>
+                <div data-i18n="Dashboard">Dashboard</div>
             </a>
         </li>
+
+            <li class="menu-header small">
+              <span class="menu-header-text" data-i18n="Apps & Pages">Orders &amp; Invoices</span>
+            </li>
 
         <!-- eCommerce -->
         <li
@@ -197,6 +201,13 @@
 
 
 
+
+
+
+            <li class="menu-header small">
+              <span class="menu-header-text" data-i18n="Apps & Pages">Pages &amp; Settings</span>
+            </li>
+
         <!-- SEO Pages -->
         @can('pages read')
         <li class="menu-item {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
@@ -206,15 +217,6 @@
             </a>
         </li>
         @endcan
-
-        <!-- Email Subscriptions -->
-        <li class="menu-item {{ request()->routeIs('admin.newsletters.index') ? 'active' : '' }}">
-            <a href="{{ route('admin.newsletters.index') }}" class="menu-link">
-                <i class="menu-icon icon-base ti tabler-mail"></i>
-                <div data-i18n="Email Subscriptions">Email Subscriptions</div>
-            </a>
-        </li>
-
         <!-- Profile -->
         <li class="menu-item {{ request()->routeIs('profile.index') ? 'active' : '' }}">
             <a href="{{ route('admin.profile.index') }}" class="menu-link">
@@ -229,6 +231,12 @@
 
                 <div data-i18n="Setting">Setting</div>
             </a>
+        </li>        <!-- Email Subscriptions -->
+        <li class="menu-item {{ request()->routeIs('admin.newsletters.index') ? 'active' : '' }}">
+            <a href="{{ route('admin.newsletters.index') }}" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-mail"></i>
+                <div data-i18n="Email Subscriptions">Email Subscriptions</div>
+            </a>
         </li>
 
         <li class="menu-item {{ request()->routeIs('profile.index') ? 'active' : '' }}">
@@ -239,7 +247,7 @@
                     <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                     <path
                         d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
-                    </svg>
+                    </svg>&nbsp;&nbsp;
 
 
                 <div data-i18n="Contacts">Inquaries</div>

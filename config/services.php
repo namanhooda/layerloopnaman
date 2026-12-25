@@ -30,9 +30,14 @@ return [
     'template_id' => env('MSG91_TEMPLATE_ID'),
 ],
     'google' => [
+
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
+
+        'reviews_redirect' => env('GOOGLE_REVIEWS_REDIRECT_URI'),
+        'refresh_token' => env('GOOGLE_REFRESH_TOKEN'),
+        'location_id' => env('GOOGLE_LOCATION_ID'),
     ],
 
 'whatsapp' => [

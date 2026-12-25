@@ -6,8 +6,6 @@
 <link rel="stylesheet" href="{{ asset('backend/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css') }}">
 <link rel="stylesheet" href="{{ asset('backend/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css') }}">
 <script src="{{ asset('backend/assets/vendor/libs/jquery/jquery.js') }}"></script>
-<script src="{{ asset('backend/assets/vendor/libs/datatables/jquery.dataTables.min.js') }}"></script>
-<script src="{{ asset('backend/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.js') }}"></script>
 
 <div class="container-xxl flex-grow-1 container-p-y">
 
@@ -164,21 +162,36 @@
 <script>
 $(function () {
 
+    console.log('Expenses DataTable initializing...');
+
     $('.datatables-expenses').DataTable({
 
         processing: true,
         serverSide: true,
 
-        ajax: '{{ route("admin.expenses.index") }}',
+        ajax: {
+            url: '{{ route("admin.expenses.index") }}',
+            type: 'GET',
+
+            error: function (xhr, error, thrown) {
+                console.log('DataTable AJAX Error:', error);
+                console.log('Response:', xhr.responseText);
+            },
+
+            dataSrc: function (json) {
+                console.log('Expenses AJAX Response:', json);
+                return json.data;
+            }
+        },
 
         columns: [
-            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+            { data: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'expense_date', name: 'expense_date' },
             { data: 'title', name: 'title' },
             { data: 'category', name: 'category' },
             { data: 'amount', name: 'amount' },
             { data: 'payment_method', name: 'payment_method' },
-            { data: 'actions', name: 'actions', orderable: false, searchable: false }
+            { data: 'actions', orderable: false, searchable: false }
         ]
 
     });

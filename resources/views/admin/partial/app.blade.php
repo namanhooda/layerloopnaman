@@ -157,6 +157,8 @@
     <script src="{{asset('backend/assets/js/dashboards-analytics.js')}}"></script>
     <script src="{{asset('backend/assets/js/ui-toasts.js')}}"></script>
     <script src="{{asset('backend/assets/vendor/libs/notyf/notyf.js')}}"></script>
+    <script src="{{asset('backend/assets/js/app-ecommerce-dashboard.js')}}"></script>
+
 
 
 
