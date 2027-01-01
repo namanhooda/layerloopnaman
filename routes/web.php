@@ -29,6 +29,22 @@ use App\Http\Controllers\Admin\PartyController;
 
 use App\Http\Controllers\GoogleReviewAuthController;
 
+use App\Http\Controllers\Admin\PushSubscriptionController;
+
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::post('push/subscribe', [
+        PushSubscriptionController::class,
+        'subscribe'
+    ])->name('push.subscribe');
+
+    Route::post('push/test', [
+        PushSubscriptionController::class,
+        'test'
+    ])->name('push.test');
+
+});
+
 
 
 Route::get('/google/reviews/connect', [App\Http\Controllers\Admin\GoogleReviewAuthController::class, 'redirect'])
