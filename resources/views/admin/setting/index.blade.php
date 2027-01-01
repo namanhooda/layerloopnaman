@@ -101,6 +101,19 @@
                     </form>
                 </div>
             </div>
+            <div class="card">
+                <h5 class="card-header">Push Notifications</h5>
+                <div class="card-body">
+                    <button type="button" id="enablePush" class="btn btn-primary">
+    Enable Notifications
+</button>
+&nbsp;
+
+<button type="button" id="testPush" class="btn btn-primary">
+    Send Test Notification
+</button>
+                </div>
+            </div>
 
         </div>
     </div>
