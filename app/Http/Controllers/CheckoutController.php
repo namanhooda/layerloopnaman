@@ -559,6 +559,79 @@ class CheckoutController extends Controller
     }
     public function success(Request $request)
     {
+
+
+$order = Order::first();
+
+if (!$order) {
+    dd('No order found!');
+}
+
+$admins = User::role('Admin')->get();
+
+if ($admins->isEmpty()) {
+    dd('No Admin users found!');
+}
+
+$results = [];
+
+foreach ($admins as $admin) {
+
+    $subscriptionCount = $admin->pushSubscriptions()->count();
+
+    if ($subscriptionCount == 0) {
+        $results[] = [
+            'admin_id' => $admin->id,
+            'email' => $admin->email,
+            'status' => 'No subscription',
+        ];
+
+        continue;
+    }
+
+    try {
+
+        $orderId = $order->id;
+
+        $customerName = $order->customer_name ?? 'New Customer';
+
+        $amount = $order->grand_total
+            ?? $order->total
+            ?? $order->amount
+            ?? 'N/A';
+
+        $admin->notify(new AdminPushNotification(
+            '🛍️ New Order Received!',
+            "Order #{$orderId} | {$customerName} | Amount: ₹{$amount}",
+            route('admin.orders.show', $orderId),
+            'new-order-' . $orderId
+        ));
+
+        $results[] = [
+            'admin_id' => $admin->id,
+            'email' => $admin->email,
+            'subscriptions' => $subscriptionCount,
+            'status' => 'Notification sent successfully',
+        ];
+
+    } catch (\Throwable $e) {
+
+        dd([
+            'status' => 'Notification failed',
+            'admin_id' => $admin->id,
+            'error' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+        ]);
+    }
+}
+
+dd($results);
+
+
+
+
+
         $order_code = $request->code;
         $order = Order::with(['itemsData.product', 'user', 'address'])
             ->where('order_code', $order_code)
