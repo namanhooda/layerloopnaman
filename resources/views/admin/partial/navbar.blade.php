@@ -21,14 +21,14 @@
         <ul class="navbar-nav flex-row align-items-center ms-md-auto">
             <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<button type="button" id="enablePush">
+<button type="button" id="enablePush" class="btn btn-primary">
     Enable Notifications
 </button>
-&nbsp;
+<!-- &nbsp;
 
 <button type="button" id="testPush">
     Send Test Notification
-</button>
+</button> -->
 
             @include('admin.partial.navPartials.language')
             
