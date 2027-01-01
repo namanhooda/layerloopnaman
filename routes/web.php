@@ -1,14 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Fortify\Features;
+use Spatie\Sitemap\Tags\Url;
+use Illuminate\Http\Request;
+use Spatie\Sitemap\Sitemap;
+use App\Models\User;
 use App\Http\Controllers\Admin\{ContractController, RoleController, PermissionController, UserController, ProfileController, ProductController, ProductCategoryController, OrderController, CouponController, PrototypeController, InvoiceController};
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\{ShiprocketProductController,CartController,ShipmentsController, CheckoutController, FrontendController, AddressController, WishlistController};
-use Laravel\Fortify\Features;
-use Laravel\Socialite\Facades\Socialite;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
+
 use App\Http\Controllers\WhatsAppController;
 use App\Http\Controllers\ShiprocketWebhookController;
 use App\Http\Controllers\ShiprocketCheckoutWebhookController;
@@ -16,9 +20,6 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ShiprocketController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TestController;
-use Spatie\Sitemap\Sitemap;
-use Spatie\Sitemap\Tags\Url;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\CustomAuthenticatedSessionController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\AdvancePaidController;
@@ -28,10 +29,11 @@ use App\Http\Controllers\Admin\PartyController;
 
 use App\Http\Controllers\GoogleReviewAuthController;
 
-Route::get('/google/reviews/connect', [GoogleReviewAuthController::class, 'redirect'])
-    ->name('google.reviews.connect');
 
-Route::get('/google/reviews/callback', [GoogleReviewAuthController::class, 'callback'])
+
+Route::get('/google/reviews/connect', [App\Http\Controllers\Admin\GoogleReviewAuthController::class, 'redirect'])
+    ->name('google.reviews.connect');
+Route::get('/google/reviews/callback', [App\Http\Controllers\Admin\GoogleReviewAuthController::class, 'callback'])
     ->name('google.reviews.callback');
 
 
@@ -43,18 +45,16 @@ Route::post('/shiprocket/cart-token', [CheckoutController::class, 'generateCartT
     ->name('shiprocket.cart.token');
 
 
-Route::get(
-    '/orders-shipcheckout',
-    [ShiprocketCheckoutWebhookController::class, 'orderForm']
-)->name('orders.shipcheckout');
+
+Route::get('/orders-shipcheckout', [ShiprocketCheckoutWebhookController::class, 'orderForm'])
+    ->name('orders.shipcheckout');
 
 Route::post('/shiprocket/webhook',[ShiprocketController::class,'webhook']);
 Route::post('/shiprocket/checkout-token', [CheckoutController::class, 'generateToken']);
 Route::get('checkout', [CheckoutController::class, 'checkout'])->name('checkout');
 Route::get('/order/success', [CheckoutController::class, 'success'])->name('order.success');
-Route::get('/checkout/success', function () {
-    return "Payment Successful";
-})->name('checkout.success');
+Route::get('/checkout/success', function () {return "Payment Successful";})
+    ->name('checkout.success');
 
 ////////////////////////////  Otp Mobile ////////////////////////////
 Route::post('/send-otp', [AuthController::class,'sendOtp'])->name('send-otp');
@@ -263,7 +263,8 @@ Route::middleware(['role:Admin'])->group(function () {
         Route::get('contracts/{contract}/pdf', [ContractController::class, 'pdf'])->name('contracts.pdf');
         Route::post('contracts/{contract}/renew', [ContractController::class, 'renew'])->name('contracts.renew');
 
-            Route::resource('invoices', InvoiceController::class);
+        Route::resource('invoices', InvoiceController::class);
+        Route::resource('sales', App\Http\Controllers\Admin\SalesController::class);
 
             Route::resource('expenses', ExpenseController::class)
             ->names('expenses'); 

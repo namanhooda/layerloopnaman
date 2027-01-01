@@ -19,7 +19,7 @@
 
                             </div>
                             <h4 class="text-primary mb-1">₹{{$arrayData['totalsalethismonth']}}</h4>
-                            <a href="javascript:;" class="btn btn-primary">View Sales</a>
+                            <a href="{{ route('admin.sales.index') }}" class="btn btn-primary">View Sales</a>
                         </div>
                     </div>
                     <div class="col-5 text-center text-sm-left">

@@ -1,0 +1,121 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\PrototypeController;
+use App\Http\Controllers\Admin\ProductCategoryController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\NewsLetterController;
+use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\ContractController;
+use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\ExpenseController;
+use App\Http\Controllers\Admin\AdvanceReceivedController;
+use App\Http\Controllers\SettingController;
+
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+    'role:Admin'
+])->group(function () {
+
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+
+        Route::get('contact', [ContactController::class, 'index'])->name('contact.index');
+
+        Route::get('profile', [ProfileController::class, 'index'])->name('profile.index');
+
+        // Roles & Permissions
+        Route::resource('roles', RoleController::class);
+
+        Route::resource('permissions', PermissionController::class)
+            ->except(['create', 'show']);
+
+        Route::resource('users', UserController::class)
+            ->except(['create', 'show']);
+
+        // E-commerce
+        Route::get('ecom-dashboard', [DashboardController::class, 'ecomDashboard'])
+            ->name('ecom.dashboard');
+
+        Route::resource('orders', OrderController::class)->only(['index']);
+
+        Route::get('order-detail/{id}', [OrderController::class, 'show'])
+            ->name('orders.show');
+
+        Route::get('order-create', [OrderController::class, 'create'])
+            ->name('orders.create');
+
+        Route::post('order-store', [OrderController::class, 'store'])
+            ->name('orders.store');
+
+        Route::get('users/search', [OrderController::class, 'search'])
+            ->name('users.search');
+
+        Route::post('address/store/order', [OrderController::class, 'addressStore'])
+            ->name('address.store');
+
+        Route::get('products/search', [OrderController::class, 'searchProdct'])
+            ->name('products.search');
+
+        // Blogs
+        Route::resource('blog-categories', BlogCategoryController::class);
+        Route::resource('blogs', BlogController::class);
+
+        // Products
+        Route::resource('product-prototypes', PrototypeController::class)
+            ->parameters(['product-prototypes' => 'prototype']);
+
+        Route::resource('product-categories', ProductCategoryController::class);
+        Route::resource('products', ProductController::class);
+
+        Route::get('variant/{id}', [ProductController::class, 'variantCreate'])
+            ->name('products.variant');
+
+        // Other modules
+        Route::resource('pages', PageController::class);
+        Route::resource('invoices', InvoiceController::class);
+        Route::resource('coupons', CouponController::class);
+        Route::resource('newsletters', NewsLetterController::class);
+        Route::resource('banner', BannerController::class);
+
+        // Contracts
+        Route::resource('contracts', ContractController::class);
+
+        Route::get('contracts/{contract}/pdf', [ContractController::class, 'pdf'])
+            ->name('contracts.pdf');
+
+        Route::post('contracts/{contract}/renew', [ContractController::class, 'renew'])
+            ->name('contracts.renew');
+
+        // Sales & Finance
+        Route::resource('sales', SalesController::class);
+
+        Route::resource('expenses', ExpenseController::class);
+
+        Route::resource('advance', AdvanceReceivedController::class);
+
+        // Settings
+        Route::get('setting', [SettingController::class, 'index'])
+            ->name('setting.index');
+
+        Route::post('setting-update', [SettingController::class, 'update'])
+            ->name('setting-update');
+    });
+});
