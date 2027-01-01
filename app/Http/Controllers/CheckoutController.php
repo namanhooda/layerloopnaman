@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\AdminPushNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
@@ -206,9 +207,39 @@ class CheckoutController extends Controller
 
 
             DB::commit();
-                Mail::to('shop.layerloop@gmail.com')
-                    ->queue(new OrderPlacedNotification($order));
-                return redirect()
+
+            Mail::to('shop.layerloop@gmail.com')
+                ->queue(new OrderPlacedNotification($order));
+
+            // Send notification to all Admin users
+
+            $admins = User::role('Admin')->get();
+
+            foreach ($admins as $admin) {
+
+                $orderId = $order->id;
+
+                $customerName = $order->customer_name ?? 'New Customer';
+
+                $amount = $order->grand_total
+                    ?? $order->total
+                    ?? $order->amount
+                    ?? 'N/A';
+
+                $admin->notify(new AdminPushNotification(
+
+                    '🛍️ New Order Received!',
+
+                    "Order #{$orderId} | {$customerName} | Amount: ₹{$amount}",
+
+                    route('admin.orders.show', $orderId),
+
+                    'new-order-' . $orderId
+
+                ));
+            }
+
+            return redirect()
                 ->route('order.success', ['code' => $order->order_code])
                 ->with('success', 'Order placed successfully!');
 
