@@ -561,7 +561,7 @@ class CheckoutController extends Controller
     {
 
 
-$order = Order::first();
+$order = Order::find(2);
 
 if (!$order) {
     dd('No order found!');
